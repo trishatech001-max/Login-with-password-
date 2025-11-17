@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Access | Hasan</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        background:#0f172a;
+        font-family:Arial, sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        color:white;
+    }
+
+    .box{
+        background:#1e293b;
+        padding:30px;
+        width:90%;
+        max-width:360px;
+        border-radius:12px;
+        text-align:center;
+        box-shadow:0 0 20px rgba(0,0,0,0.4);
+        animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:scale(0.9);}
+        to{opacity:1; transform:scale(1);}
+    }
+
+    h2{
+        margin-bottom:15px;
+        letter-spacing:1px;
+        font-size:22px;
+        color:#38bdf8;
+    }
+
+    input{
+        width:90%;
+        padding:12px;
+        border:none;
+        outline:none;
+        margin-top:10px;
+        font-size:16px;
+        border-radius:8px;
+        background:#f1f5f9;
+    }
+
+    button{
+        margin-top:15px;
+        padding:12px 25px;
+        background:#22c55e;
+        border:none;
+        color:white;
+        font-size:16px;
+        border-radius:8px;
+        width:100%;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#16a34a;
+    }
+
+    .error{
+        margin-top:10px;
+        color:#f87171;
+        font-size:14px;
+        display:none;
+    }
+
+    .shake{
+        animation:shake 0.3s;
+    }
+
+    @keyframes shake{
+        0%{transform:translateX(0);}
+        25%{transform:translateX(-5px);}
+        50%{transform:translateX(5px);}
+        75%{transform:translateX(-5px);}
+        100%{transform:translateX(0);}
+    }
+</style>
+
+</head>
+<body>
+
+<div class="box" id="loginBox">
+    <h2>Secure Access Panel</h2>
+    <p>Access restricted. Enter the secret password to continue.</p>
+
+    <input type="password" id="pass" placeholder="পাসওয়ার্ড লিখুন">
+    <button onclick="checkPass()">Enter</button>
+
+    <div class="error" id="errorMsg">⚠️ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</div>
+</div>
+
+<script>
+    function checkPass(){
+        let pass = document.getElementById("pass").value.trim();
+        let box = document.getElementById("loginBox");
+
+        if(pass === "Hasan2025"){
+            window.location.href = "home.html";  // তোমার আসল পেজ
+        }else{
+            let err = document.getElementById("errorMsg");
+            err.style.display = "block";
+            box.classList.add("shake");
+
+            setTimeout(()=> box.classList.remove("shake"), 300);
+        }
+    }
+</script>
+
+</body>
+</html>
